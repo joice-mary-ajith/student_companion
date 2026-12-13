@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "CampusPulse",
+    "slug": "campuspulse",
+    "version": "1.0.0",
+    "orientation": "default",
+    "scheme": "campuspulse",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.campuspulse.app"
+    },
+    "android": {
+      "package": "com.campuspulse.app"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-font"
+    ]
+  }
+}
