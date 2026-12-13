@@ -233,6 +233,39 @@ export function DoubtBoardScreen({ role = 'student' }) {
                 onChangeText={setNewTitle}
                 placeholder="Short summary of your doubt"
               />
+              {(() => {
+                const words = newTitle
+                  .toLowerCase()
+                  .split(/\W+/)
+                  .filter((w) => w.length >= 3 && !['the', 'and', 'for', 'with', 'how', 'why', 'what', 'does'].includes(w));
+                if (words.length === 0) return null;
+                const matches = doubts
+                  .filter((d) => {
+                    const text = `${d.title} ${d.body}`.toLowerCase();
+                    return words.some((w) => text.includes(w));
+                  })
+                  .slice(0, 3);
+                if (matches.length === 0) return null;
+                return (
+                  <Card elevated style={{ padding: 10, gap: 6, borderColor: colors.warning }}>
+                    <Text style={{ color: colors.warning, fontSize: 12, fontWeight: '700' }}>
+                      Similar doubts already posted — click to view before submitting:
+                    </Text>
+                    {matches.map((m) => (
+                      <TouchableOpacity
+                        key={m.id}
+                        onPress={() => setSelectedId(m.id)}
+                        style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}
+                      >
+                        <Text numberOfLines={1} style={{ color: colors.primary, fontSize: 12, fontWeight: '600', flex: 1 }}>
+                          • [{m.code}] {m.title}
+                        </Text>
+                        <Badge label={m.status === 'ta_verified' ? 'TA Verified' : `${m.answers.length} ans`} tone={m.status === 'ta_verified' ? 'success' : 'neutral'} />
+                      </TouchableOpacity>
+                    ))}
+                  </Card>
+                );
+              })()}
               <InputField
                 label="Details"
                 value={newBody}
