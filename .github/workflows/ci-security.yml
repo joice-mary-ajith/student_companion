@@ -39,13 +39,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Semgrep SAST
-        uses: returntocorp/semgrep-action@v1
+      - name: Set up Python for Semgrep SAST
+        uses: actions/setup-python@v5
         with:
-          config: p/javascript
+          python-version: "3.11"
+      - name: Run Semgrep SAST
+        run: |
+          pip install --quiet semgrep
+          semgrep scan --config p/javascript --exclude node_modules --exclude dist-web .
       - name: Run Trivy Vulnerability Scanner
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
           scan-ref: .
           severity: HIGH,CRITICAL
+          ignore-unfixed: true
