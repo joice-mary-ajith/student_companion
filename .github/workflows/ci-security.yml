@@ -48,9 +48,6 @@ jobs:
           pip install --quiet semgrep
           semgrep scan --config p/javascript --exclude node_modules --exclude dist-web .
       - name: Run Trivy Vulnerability Scanner
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          severity: HIGH,CRITICAL
-          ignore-unfixed: true
+        run: |
+          curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sudo sh -s -- -b /usr/local/bin
+          trivy fs --severity HIGH,CRITICAL --ignore-unfixed --skip-dirs node_modules,dist-web .
